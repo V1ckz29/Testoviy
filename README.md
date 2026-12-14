@@ -351,14 +351,10 @@ while running:
             screen.blit(snowman_image, (490, 520))
             screen.blit(deer_image, (350, 520))
             screen.blit(elf_image, (680, 520))
-
     level_text = font.render(f"Level: {min(level + 1, len(presents))} / 6", True, (255, 255, 255))
     presents_text = font.render(f"Presents: {presents_level}", True, (255, 255, 255))
-    player_one_text = font.render(
-        f"Player 1: {player_one_score} / {presents_level}  Total: {player_one_all_score + player_one_score}", True,
-        (255, 255, 255))
-    player_two_text = font.render(
-        f"Player 2: {player_two_score} / {presents_level}  Total: {player_two_all_score + player_two_score}", True,
+    player_one_text = font.render(f"Player 1: {player_one_score} / {presents_level}  Total: {player_one_all_score + player_one_score}", True, (255, 255, 255))
+    player_two_text = font.render(f"Player 2: {player_two_score} / {presents_level}  Total: {player_two_all_score + player_two_score}", True,
         (255, 255, 255))
     if level >= len(presents):
         player_one_text = font.render(f"Player 1: {player_one_all_score}", True, (255, 255, 255))
@@ -369,6 +365,5 @@ while running:
     screen.blit(player_two_text, (500, 65))
     pygame.display.flip()
     clock.tick(30)
-
 cap.release()
 pygame.quit()
