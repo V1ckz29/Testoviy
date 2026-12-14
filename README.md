@@ -258,8 +258,6 @@ while running:
                         player_one_deer_stage = 0
                     if player_one_elf_stage == 1:
                         player_one_elf_stage = 0
-                elif deer_done or elf_done or snowman_done:
-                    print(player_name, "Too many presents. Left:", presents_level - player_one_score)
 
             elif player_id == player_two_id:
                 player_two_deer_stage, deer_done = check_deer(person_kpts, person_conf, player_two_deer_stage)
@@ -282,11 +280,8 @@ while running:
                         player_two_deer_stage = 0
                     if player_two_elf_stage == 1:
                         player_two_elf_stage = 0
-                elif deer_done or elf_done or snowman_done:
-                    print(player_name, "Too many presents. Left:", presents_level - player_two_score)
 
         if started and level < len(presents) and (player_one_score == presents_level or player_two_score == presents_level):
-            print("Level finished:", level + 1, player_one_score, player_two_score)
             player_one_all_score += player_one_score
             player_two_all_score += player_two_score
             level += 1
