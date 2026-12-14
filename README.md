@@ -49,7 +49,7 @@ def music_play():
 def check_snowman(points, person_conf):
     if min(person_conf[5], person_conf[6], person_conf[11], person_conf[12]) < 0.3:
         return False
-    
+
     shoulder_width = abs(points[5][0] - points[6][0])
     if shoulder_width < 10:
         return False
@@ -81,7 +81,6 @@ def check_snowman_movement(points, person_conf, stage):
         if stage == 1:
             return 2, True
         stage = 2
-
     return stage, False
 
 def check_elf(points, person_conf, stage):
@@ -109,7 +108,6 @@ def check_elf(points, person_conf, stage):
     elif stage == 2:
         if hands_down:
             stage = 0
-
     return stage, False
 
 def check_deer(points, person_conf, stage):
@@ -126,7 +124,7 @@ def check_deer(points, person_conf, stage):
     if min(person_conf[9], person_conf[10]) >= 0.3:
         if left_wrist[1] > points[5][1] and right_wrist[1] > points[6][1]:
             return 0, False
-        
+
     if person_conf[0] < 0.3:
         if min(person_conf[1], person_conf[2]) < 0.3:
             return stage, False
@@ -134,7 +132,8 @@ def check_deer(points, person_conf, stage):
 
     left_touch = (person_conf[9] >= 0.3 and abs(left_wrist[0] - nose[0]) < shoulder_width * 0.4 and abs(left_wrist[1] - nose[1]) < shoulder_width * 0.4)
     right_touch = (person_conf[10] >= 0.3 and abs(right_wrist[0] - nose[0]) < shoulder_width * 0.4 and abs(right_wrist[1] - nose[1]) < shoulder_width * 0.4)
-    hands_near_ears = (min(person_conf[9], person_conf[10]) >= 0.3 and left_wrist[0] > nose[0] + shoulder_width * 0.25 and right_wrist[0] < nose[0] - shoulder_width * 0.25 and -shoulder_width * 0.25 < left_wrist[1] - nose[1] < shoulder_width * 0.4 and -shoulder_width * 0.25 < right_wrist[1] - nose[1] < shoulder_width * 0.4)
+    hands_near_ears = (min(person_conf[9], person_conf[10]) >= 0.3 and left_wrist[0] > nose[0] + shoulder_width * 0.25 and
+                right_wrist[0] < nose[0] - shoulder_width * 0.25 and -shoulder_width * 0.25 < left_wrist[1] - nose[1] < shoulder_width * 0.4 and -shoulder_width * 0.25 < right_wrist[1] - nose[1] < shoulder_width * 0.4)
     horns = (min(person_conf[9], person_conf[10]) >= 0.3 and left_wrist[1] < nose[1] - shoulder_width * 0.25 and right_wrist[1] < nose[1] - shoulder_width * 0.25 and min(left_wrist[0], right_wrist[0]) < nose[0] - shoulder_width * 0.15 and max(left_wrist[0], right_wrist[0]) > nose[0] + shoulder_width * 0.15)
 
     if stage == 0 or stage == 2:
@@ -143,7 +142,6 @@ def check_deer(points, person_conf, stage):
     elif stage == 1:
         if horns:
             return 2, True
-
     return stage, False
 
 # --- PYGAME ---
@@ -231,7 +229,8 @@ while running:
             box = results[0].boxes.xyxy[i].cpu().numpy()
             x = int(box[0])
             y = int(box[1])
-            cv2.putText(annotated_frame, player_name, (x, max(25, y - 10)), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
+            cv2.putText(annotated_frame, player_name, (x, max(25, y - 10)), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0),
+                        2)
             if confidences is not None:
                 person_conf = confidences[i]
             else:
@@ -345,9 +344,9 @@ while running:
             screen.blit(win_text, (300, 300))
         else:
             for i in range(6):
-                screen.blit(snowflake_image, (0, 20+(100*(i+1))))
+                screen.blit(snowflake_image, (0, 20 + (100 * (i + 1))))
             for i in range(6):
-                screen.blit(snowflake_image, (870, 20+(100*(i+1))))
+                screen.blit(snowflake_image, (870, 20 + (100 * (i + 1))))
             screen.blit(candle_image, (110, 570))
             screen.blit(snowman_image, (490, 520))
             screen.blit(deer_image, (350, 520))
@@ -355,8 +354,12 @@ while running:
 
     level_text = font.render(f"Level: {min(level + 1, len(presents))} / 6", True, (255, 255, 255))
     presents_text = font.render(f"Presents: {presents_level}", True, (255, 255, 255))
-    player_one_text = font.render(f"Player 1: {player_one_score} / {presents_level}  Total: {player_one_all_score + player_one_score}", True, (255, 255, 255))
-    player_two_text = font.render(f"Player 2: {player_two_score} / {presents_level}  Total: {player_two_all_score + player_two_score}", True, (255, 255, 255))
+    player_one_text = font.render(
+        f"Player 1: {player_one_score} / {presents_level}  Total: {player_one_all_score + player_one_score}", True,
+        (255, 255, 255))
+    player_two_text = font.render(
+        f"Player 2: {player_two_score} / {presents_level}  Total: {player_two_all_score + player_two_score}", True,
+        (255, 255, 255))
     if level >= len(presents):
         player_one_text = font.render(f"Player 1: {player_one_all_score}", True, (255, 255, 255))
         player_two_text = font.render(f"Player 2: {player_two_all_score}", True, (255, 255, 255))
